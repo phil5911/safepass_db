@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="style.css">
+    <title>SafePass</title>
+</head>
+<body>
+
+    <main class="container">   
+        <h1>SafePass</h1>
+
+        <!-- 🌙 Bouton Mode Sombre -->
+        <button id="toggleTheme" class="btn-primary" style="margin-bottom:20px;">
+            🌙 Mode sombre
+        </button>
+
+        <!-- 🔵 FORMULAIRE DE CONNEXION -->
+        <section id="auth-section" class="generator-card">       
+            <h2>Connexion</h2>
+
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPass" placeholder="Mot de passe" required>
+
+            <button class="btn-primary" id="btnLogin">Se connecter</button>
+
+            <p class="switch-auth">
+                Pas encore de compte ?
+                <a href="#" id="show-register">Créer un compte</a>
+            </p>
+        </section>
+
+        <!-- 🟢 FORMULAIRE D’INSCRIPTION -->
+        <section id="register-section" class="generator-card" style="display:none;">
+            <h2>Créer un compte</h2>
+
+            <input type="email" id="registerEmail" placeholder="Email" required>
+            <input type="password" id="registerPass" placeholder="Mot de passe" required>
+
+            <button class="btn-primary" id="btnRegister">S'inscrire</button>
+
+            <p class="switch-auth">
+                Déjà un compte ?
+                <a href="#" id="show-login">Se connecter</a>
+            </p>
+        </section>
+
+        <!-- 🟡 APPLICATION (visible uniquement si connecté) -->
+        <section id="app-section" style="display:none;">
+
+            <!-- Générateur de mot de passe -->
+            <section class="generator-card">
+                <h2>Générateur</h2>
+
+                <input type="text" id="siteName" placeholder="Nom du site (ex: GitHub)">
+                <input type="text" id="username" placeholder="Pseudo / Email">
+                
+                <div class="password-display">
+                    <input type="text" id="generatedPassword" placeholder="Mot de passe généré">
+                    <button id="btnGenerate">Générer</button>
+                </div>
+
+                <!-- Barre de force -->
+                <div id="strength-bar"></div>
+
+                <button id="btnSave" class="btn-primary">Enregistrer</button>
+            </section>
+
+            <!-- Coffre + déconnexion -->
+            <section class="storage-card">
+                <h2>Mes accès</h2>
+
+                <button id="btnLogout" class="btn-primary" style="margin-bottom:15px;">
+                    Déconnexion
+                </button>
+
+                <div id="credentialsList"></div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

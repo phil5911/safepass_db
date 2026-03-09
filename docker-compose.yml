@@ -1,0 +1,17 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:18
+    container_name: safepass_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Helios59
+      POSTGRES_DB: safepass_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - safepass_data:/var/lib/postgresql
+
+volumes:
+  safepass_data:
